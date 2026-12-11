@@ -2,84 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Varun Naudiyal — Researcher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Varun Naudiyal — Relativistic Astrophysics</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="brand">Varun Naudiyal</a>
-  <div class="links">
-    <a href="index.html" class="active">About</a>
-    <a href="cv.html">CV</a>
-    <a href="projects.html">Projects</a>
-    <a href="blog.html">Blog</a>
+<!-- Arcade look for the animation: data-arcade="on" (pixel art + scanlines) or "off" (smooth) -->
+<section class="band" aria-label="Introduction" data-arcade="off">
+  <canvas id="scene" class="band-canvas" role="img" data-mode="band" aria-label="Animated pulsar: a neutron star with two radio beams sweeping around its spin axis."></canvas>
+  <div class="band-shade" aria-hidden="true"></div>
+  <canvas id="scene-hud" class="band-hud" aria-hidden="true"></canvas>
+  <nav class="wrap band-nav" aria-label="Main">
+    <div class="links">
+      <a href="index.html" class="active">About</a>
+      <a href="cv.html">CV</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+  </nav>
+  <div class="wrap band-inner">
+    <p class="eyebrow">Relativistic astrophysics &middot; IISER Bhopal</p>
+    <h1>Varun Naudiyal</h1>
+    <p class="tagline">5th-year BS-MS student in Physics, working on neutron stars, dense matter and gravitational waves.</p>
+    <div class="hero-links">
+      <a class="btn accent" href="cv.html">CV</a>
+      <a class="btn ghost" href="projects.html">Projects</a>
+      <a class="email mono" href="mailto:varunn22@iiserb.ac.in">varunn22@iiserb.ac.in</a>
+    </div>
+    <div class="scene-chips" id="scene-chips" role="group" aria-label="Choose a background animation"></div>
   </div>
-</nav>
+</section>
+<main class="wrap">
+  <p class="band-caption" id="scene-caption"><b>Fig. 1</b> A pulsar's magnetic axis is tilted from its spin axis, so its beams sweep past us once per rotation and we see a pulse. Shown 3000&times; slower than a 1.4&nbsp;ms millisecond pulsar.</p>
 
-<main>
-  <h1>Varun Naudiyal</h1>
-  <p class="tagline">5th Year BS-MS student in Physics, IISER-Bhopal</p>
-
+  <h2>About</h2>
   <p>
-    Hi! I am an aspiring astrophysicist, currently in my final year at IISER Bhopal. My research interests lie in the field of <b>Multi-Messenger Astrophysics</b> where we use the combination of both Electro- magnetic and Gravitational Wave observations to explore various transient phenomena in the universe. My interests lie in exploring the <b>physics of compact objects like Neutron Stars</b> and their evolution in various environments. Alongside this, I am also interested in understanding the <b>evolution of Stellar Binary systems</b> and how their interactions can lead to the formation of compact binaries, whose mergers we can ultimately observe through gravitational waves and electromagnetic counterparts such as kilonovae.
-  <p>  
-    My Master's Thesis focuses on using <b>Physics-Informed Neural Networks (PINNs)</b> to constrain the equation of state (EOS) of neutron-star matter beyond nuclear saturation density. Standard PINNs can struggle to model discontinuities, so a central theme of my work is extending existing coupled PINN frameworks to incorporate <b>first-order phase transitions in dense matter</b>, alongside Bayesian inference. Through this, I aim to investigate what phase-transition signatures are supported by neutron-star observables, while quantifying uncertainties in the inferred EOS rather than obtaining only a single deterministic reconstruction.
+    Hi! I am an aspiring astrophysicist, currently in my final year at IISER Bhopal. My research interests lie in the field of <b>multi-messenger astrophysics</b>, where we combine electromagnetic and gravitational-wave observations to explore transient phenomena in the universe. I am especially interested in the <b>physics of compact objects like neutron stars</b> and their evolution in various environments. Alongside this, I am interested in the <b>evolution of stellar binary systems</b> and how their interactions can lead to the formation of compact binaries, whose mergers we ultimately observe through gravitational waves and electromagnetic counterparts such as kilonovae.
   </p>
-  
   <p>
-    Outside research I like reading fiction, with a particular love for fantasy. The "Wheel of Time" and "A Song Of Ice and Fire" (aka Game of thrones) series are my favourites. I also like to draw, though I haven't done much of it recently. I also play the keyboard at times :). 
+    My Master's thesis uses <b>physics-informed neural networks (PINNs)</b> to constrain the equation of state (EOS) of neutron-star matter beyond nuclear saturation density. Standard PINNs can struggle to model discontinuities, so a central theme of my work is extending existing coupled PINN frameworks to incorporate <b>first-order phase transitions in dense matter</b>, alongside Bayesian inference. Through this, I aim to investigate which phase-transition signatures are supported by neutron-star observables, while quantifying uncertainties in the inferred EOS rather than obtaining a single deterministic reconstruction.
   </p>
-  
   <p>
-  You can reach me at <a href="mailto:varunn2@iiserb.ac.in">varunn22@iiserb.ac.in</a>.
+    Outside research I like reading fiction, with a particular love for fantasy. <i>The Wheel of Time</i> and <i>A Song of Ice and Fire</i> are my favourites. I also like to draw, though I haven't done much of it recently, and I play the keyboard at times :)
   </p>
 
   <h2>Research Interests</h2>
   <div class="pill-row">
     <span class="pill">Neutron Stars</span>
+    <span class="pill">Dense-Matter EOS</span>
+    <span class="pill">Gravitational Waves</span>
+    <span class="pill">Kilonovae</span>
     <span class="pill">Binary Stars</span>
+    <span class="pill">Physics-Informed ML</span>
+    <span class="pill">Numerical Relativity</span>
     <span class="pill">Accretion Physics</span>
     <span class="pill">Tidal Disruption</span>
-    <span class="pill">Gravitational Waves</span>
-    <span class="pill">Numerical Simulations</span>
   </div>
-
-  <p>
-  </p>
 
   <h2>Recent Posts</h2>
   <div class="card-list" id="recent-posts">
-    <!-- filled by JS from posts-index.json -->
+    <p class="empty">Posts will appear here once the first one is published.</p>
   </div>
 </main>
-
-<footer>
-  © <span id="year"></span> Varun Naudiyal. Built with plain HTML/CSS/JS, hosted on GitHub Pages.
+<footer class="wrap">
+  <div class="rule">&copy; <span id="year"></span> Varun Naudiyal &middot; Plain HTML/CSS/JS, hosted on GitHub Pages.</div>
 </footer>
-
+<script src="assets/scenes/kit.js"></script>
+<script src="assets/scenes/pulsar.js"></script>
+<script src="assets/scenes/blackhole.js"></script>
+<script src="assets/scenes/bns.js"></script>
+<script src="assets/scenes/nsbh.js"></script>
+<script src="assets/site.js"></script>
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
 
-  fetch('posts-index.json')
-    .then(r => r.json())
-    .then(posts => {
-      const sorted = posts.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
-      const container = document.getElementById('recent-posts');
-      if (sorted.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted)">No posts yet.</p>';
-        return;
-      }
-      container.innerHTML = sorted.map(p => `
-        <div class="card">
-          <div class="meta">${p.date}</div>
-          <h3><a href="post.html?slug=${p.slug}">${p.title}</a></h3>
-          <p>${p.summary || ''}</p>
-        </div>
-      `).join('');
-    });
+  function postCard(p, withTags) {
+    const tags = withTags && p.tags ? ' &middot; ' + p.tags.join(', ') : '';
+    return '<div class="card"><div class="meta">' + p.date + tags + '</div>' +
+      '<h3><a href="post.html?slug=' + encodeURIComponent(p.slug) + '">' + p.title + '</a></h3>' +
+      '<p>' + (p.summary || '') + '</p></div>';
+  }
+
+  fetch('posts-index.json').then(r => r.json()).then(posts => {
+    const sorted = posts.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+    if (sorted.length) document.getElementById('recent-posts').innerHTML = sorted.map(p => postCard(p, false)).join('');
+  }).catch(() => {});
 </script>
-
 </body>
 </html>

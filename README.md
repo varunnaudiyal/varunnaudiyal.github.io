@@ -1,27 +1,33 @@
-# Researcher Website Template
+# Researcher Website
 
 Plain HTML/CSS/JS site, no build step, designed for GitHub Pages.
 
 ## Structure
 
 ```
-index.html          About / homepage
-cv.html              CV (PDF embed + HTML fallback)
-projects.html        Project list
-blog.html            Blog post list (auto-generated from posts-index.json)
-post.html            Single post template (loads markdown by ?slug=)
-posts/               Your .md blog posts go here
-posts-index.json     Metadata for each post (title, date, tags, summary)
-cv/cv.pdf            Your CV PDF (replace the placeholder)
-assets/style.css     All styling
+index.html          About / homepage (pulsar hero)
+cv.html             CV (PDF embed)
+projects.html       Project list
+blog.html           Blog post list (generated from posts-index.json)
+post.html           Single post template (loads markdown by ?slug=)
+posts/              Your .md blog posts go here
+posts-index.json    Metadata for each post (title, date, tags, summary)
+cv/cv.pdf           Your CV PDF
+assets/style.css    All styling, with light and dark color tokens at the top
+assets/site.js      Theme toggle, footer year, and the hero scene switcher
+assets/scenes/      One file per hero animation (pulsar, black hole, BNS merger, NS–BH)
 ```
 
-## Editing your info
+## Theme
 
-- **index.html**: replace bracketed placeholders — name, tagline, bio, research interests, email/links.
-- **cv.html**: replace placeholder entries (education, experience, publications, skills, awards).
-  Drop your real CV PDF at `cv/cv.pdf` (same filename, or update the path in cv.html).
-- **projects.html**: duplicate the `.card` block for each project.
+- Colors live in `assets/style.css`: light values on `:root`, dark values in the two
+  dark blocks right below it. Change a token in all three places to keep both themes in sync.
+- The toggle in the nav remembers the visitor's choice; with no choice it follows their system setting.
+- Each hero animation lives in `assets/scenes/`. Its physical parameters (period, inclination,
+  masses, ISCO) are constants at the top of the file, and its caption is in the same file.
+- To add a scene, copy one of these files, give it a new `id`, and add a `<script>` tag for it in
+  `index.html` before `assets/site.js`. The chips under the figure are built automatically.
+- With "reduce motion" turned on, each scene shows a still frame instead of animating.
 
 ## Adding a blog post
 
@@ -36,16 +42,10 @@ assets/style.css     All styling
      "summary": "One-line summary shown on the blog list."
    }
    ```
-3. Commit and push. No build step — GitHub Pages serves it directly.
+3. Commit and push. GitHub Pages serves it directly.
 
 ## Deploying to GitHub Pages
 
-1. Create a new GitHub repo (e.g. `yourusername.github.io` for a root domain, or any name for a project site).
-2. Push all these files to the repo's `main` branch.
-3. In repo Settings → Pages, set source to `main` branch, root folder.
-4. Site goes live at `https://yourusername.github.io/` (or `/reponame/` for a project site).
-
-## Customizing style
-
-All colors/spacing live in `assets/style.css` under `:root` at the top —
-change `--accent` to swap the accent color, `--maxw` to change content width, etc.
+1. Create a repo named `yourusername.github.io` (root domain) or any name (project site).
+2. Push these files to `main`.
+3. Settings → Pages → source: `main` branch, root folder.

@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Projects — Varun Naudiyal</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<nav>
+<nav class="wrap">
   <a href="index.html" class="brand">Varun Naudiyal</a>
   <div class="links">
     <a href="index.html">About</a>
@@ -15,60 +16,69 @@
     <a href="projects.html" class="active">Projects</a>
     <a href="blog.html">Blog</a>
   </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"></button>
 </nav>
-<main>
+<main class="wrap">
+  <p class="eyebrow">Research</p>
   <h1>Projects</h1>
-  <p class="subtitle">Research projects in compact object astrophysics and gravitational physics.</p>
+  <p class="subtitle">Compact objects, dense matter and gravitational physics.</p>
   <div class="card-list">
-
     <div class="card">
-      <div class="meta">Aug 2026 – Present · Ongoing</div>
-      <h3><a href="#" target="_blank">Nuclear Equation of State: RMF/QHD Implementation in Neutron Stars</a></h3>
-      <p>Studying Quantum Hadrodynamics and Relativistic Mean Field theory as a framework for dense nuclear
-      matter beyond saturation density. Implementing a beta-equilibrated nuclear matter EOS incorporating the
-      baryon octet coupled to σ, ω, and ρ mesons, with leptons enforcing charge neutrality, and extending the
-      framework toward hyperon-rich matter and a hadron-quark hybrid EOS.</p>
-      <div class="pill-row">
-        <span class="pill">Python</span>
-        <span class="pill">RMF / QHD</span>
-        <span class="pill">Nuclear Astrophysics</span>
-      </div>
+      <div class="meta">Aug 2026 – present &middot; Master's thesis &middot; Dr. Ritam Mallick, IISER-B</div>
+      <h3>Physics-Informed Neural Networks for Neutron Star EOS Inference</h3>
+      <p>Inferring the dense-matter equation of state from astrophysical observations is an inverse problem.
+      Building on coupled PINNs that train an EOS network jointly with a structure network enforcing the TOV
+      equations, this thesis extends the framework by:</p>
+      <ul>
+        <li>adding tidal deformability as a second constraint, so the inferred EOS is consistent with GW170817-type events as well as mass–radius data;</li>
+        <li>using Bayesian inference to give the inferred EOS calibrated uncertainty;</li>
+        <li>developing a treatment of first-order phase transitions, whose discontinuities smooth networks struggle to represent.</li>
+      </ul>
+      <div class="pill-row"><span class="pill">PyTorch</span><span class="pill">PINNs</span><span class="pill">Bayesian Inference</span><span class="pill">Dense Matter</span></div>
     </div>
 
     <div class="card">
-      <div class="meta">Jun 2026 – Jul 2026 · Summer Project, Dr. Ritam Mallick, IISER-B</div>
-      <h3><a href="#" target="_blank">Rotational Energy Budget of Supramassive Neutron Star Merger Remnants</a></h3>
-      <p>Studied the physics of rotating neutron stars and turning point theorem, which identifies onset of secular instabilities. 
-      Used the RNS code to construct sequences of rotating supramassive neutron star configurations, spanning
-      the mass-shedding limit to the turning point of secular instability, and computed the extractable rotational
-      kinetic energy released during spin-down collapse. Compared this energy budget against the observed
-      kilonova energy of GW170817 and checked the consistency of realistic EOS models against this energy budget.</p>
-      <div class="pill-row">
-        <span class="pill">RNS</span>
-        <span class="pill">General Relativity</span>
-        <span class="pill">Gravitational Waves</span>
-      </div>
+      <div class="meta">Aug 2026 – present &middot; Ongoing</div>
+      <h3>Neutron Star Equations of State from Relativistic Mean-Field Theory</h3>
+      <p>Studying how nuclear microphysics (meson–baryon couplings, particle content, beta equilibrium) sets the
+      stiffness of the EOS and, through it, the maximum mass and compactness. Developing a self-consistent RMF solver
+      for beta-equilibrated matter with the baryon octet coupled to σ, ω and ρ mesons, with electrons and muons
+      enforcing charge neutrality, and extending it to hyperon-rich and hybrid hadron–quark matter.</p>
+      <div class="pill-row"><span class="pill">Python</span><span class="pill">RMF / QHD</span><span class="pill">Nuclear Astrophysics</span></div>
     </div>
 
     <div class="card">
-      <div class="meta">Jun 2025 – Jul 2025 · Summer Project, Mr. Asim Kumar Saha &amp; Dr. Ritam Mallick, IISER-B</div>
-      <h3><a href="#" target="_blank">Exploring Neutron Stars in R2 Gravity</a></h3>
-      <p>Derived the modified gravitational field equations for the Starobinsky R2 model and extended the
-      Tolman–Oppenheimer–Volkoff equations to f(R) gravity. Numerically integrated the modified stellar structure
-      equations via a shooting method to map mass-radius configurations, and diagnosed the scalaron fine-tuning
-      problem inherent to f(R) stellar structure.</p>
-      <div class="pill-row">
-        <span class="pill">Mathematica</span>
-        <span class="pill">f(R) Gravity</span>
-        <span class="pill">Python</span>
-      </div>
+      <div class="meta">Jun 2026 – Jul 2026 &middot; Summer project &middot; Dr. Ritam Mallick, IISER-B</div>
+      <h3>Rotational Energy Budget of Supramassive Neutron Star Merger Remnants</h3>
+      <p>A long-lived supramassive remnant can spin down and inject rotational energy into the ejecta, boosting the
+      kilonova. Built a Python pipeline around the RNS code that computes static, mass-shedding and constant-baryon-mass
+      spin-down sequences from the Keplerian limit to the turning point for any tabulated EOS, and showed that the
+      extractable energy fits GW170817's budget only for remnants near the maximum mass, reproducing the published constraint.</p>
+      <div class="pill-row"><span class="pill">RNS</span><span class="pill">General Relativity</span><span class="pill">Gravitational Waves</span></div>
     </div>
 
+    <div class="card">
+      <div class="meta">Aug 2025 – Nov 2025 &middot; Semester project &middot; Mr. Hrishikesh Borthakur &amp; Dr. Ritam Mallick, IISER-B</div>
+      <h3>Numerical Relativity in 1 Dimension</h3>
+      <p>Studied 3+1 (ADM) numerical relativity and derived Oppenheimer–Snyder collapse in the pressureless-dust,
+      radiation-pressure and slow-rotation approximations. Evolved a spherical polytrope (K = 100, Γ = 2) with GR1D and
+      verified its stability by matching central-density oscillation modes to theory.</p>
+      <div class="pill-row"><span class="pill">GR1D</span><span class="pill">3+1 Formalism</span><span class="pill">Fortran90</span></div>
+    </div>
+
+    <div class="card">
+      <div class="meta">Jun 2025 – Jul 2025 &middot; Summer project &middot; Mr. Asim Kumar Saha &amp; Dr. Ritam Mallick, IISER-B</div>
+      <h3>Exploring Neutron Stars in R² Gravity</h3>
+      <p>Derived the field equations for the Starobinsky R² model and extended the Tolman–Oppenheimer–Volkoff equations
+      to f(R) gravity. Integrated the modified structure equations with a shooting method to map mass–radius curves, and
+      showed that exterior solutions are exponentially sensitive to the central Ricci scalar: the scalaron fine-tuning problem.</p>
+      <div class="pill-row"><span class="pill">Mathematica</span><span class="pill">f(R) Gravity</span><span class="pill">Python</span></div>
+    </div>
   </div>
 </main>
-<footer>
-  © <span id="year"></span> Varun Naudiyal.
+<footer class="wrap">
+  <div class="rule">&copy; <span id="year"></span> Varun Naudiyal &middot; Plain HTML/CSS/JS, hosted on GitHub Pages.</div>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

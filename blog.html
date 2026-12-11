@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Blog — Varun Naudiyal</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-<nav>
+<nav class="wrap">
   <a href="index.html" class="brand">Varun Naudiyal</a>
   <div class="links">
     <a href="index.html">About</a>
@@ -16,42 +16,33 @@
     <a href="projects.html">Projects</a>
     <a href="blog.html" class="active">Blog</a>
   </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"></button>
 </nav>
-
-<main>
+<main class="wrap">
+  <p class="eyebrow">Notes</p>
   <h1>Blog</h1>
   <p class="subtitle">Notes on research, things I'm learning, and work in progress.</p>
-
   <div class="card-list" id="post-list">
-    <!-- filled by JS -->
+    <p class="empty">No posts yet. The first one is on its way.</p>
   </div>
 </main>
-
-<footer>
-  © <span id="year"></span> Varun Naudiyal.
+<footer class="wrap">
+  <div class="rule">&copy; <span id="year"></span> Varun Naudiyal &middot; Plain HTML/CSS/JS, hosted on GitHub Pages.</div>
 </footer>
-
+<script src="assets/site.js"></script>
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
 
-  fetch('posts-index.json')
-    .then(r => r.json())
-    .then(posts => {
-      const sorted = posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-      const container = document.getElementById('post-list');
-      if (sorted.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted)">No posts yet. Add one to posts/ and list it in posts-index.json.</p>';
-        return;
-      }
-      container.innerHTML = sorted.map(p => `
-        <div class="card">
-          <div class="meta">${p.date}${p.tags ? ' · ' + p.tags.join(', ') : ''}</div>
-          <h3><a href="post.html?slug=${p.slug}">${p.title}</a></h3>
-          <p>${p.summary || ''}</p>
-        </div>
-      `).join('');
-    });
+  function postCard(p, withTags) {
+    const tags = withTags && p.tags ? ' &middot; ' + p.tags.join(', ') : '';
+    return '<div class="card"><div class="meta">' + p.date + tags + '</div>' +
+      '<h3><a href="post.html?slug=' + encodeURIComponent(p.slug) + '">' + p.title + '</a></h3>' +
+      '<p>' + (p.summary || '') + '</p></div>';
+  }
+
+  fetch('posts-index.json').then(r => r.json()).then(posts => {
+    const sorted = posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+    if (sorted.length) document.getElementById('post-list').innerHTML = sorted.map(p => postCard(p, true)).join('');
+  }).catch(() => {});
 </script>
-
 </body>
 </html>

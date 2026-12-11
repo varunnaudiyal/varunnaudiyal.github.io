@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CV — Varun Naudiyal</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-<nav>
+<nav class="wrap">
   <a href="index.html" class="brand">Varun Naudiyal</a>
   <div class="links">
     <a href="index.html">About</a>
@@ -16,28 +16,21 @@
     <a href="projects.html">Projects</a>
     <a href="blog.html">Blog</a>
   </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"></button>
 </nav>
-
-<main>
-  <h1>Curriculum Vitae</h1>
-  <p class="subtitle">Last updated: August 2026</p>
-
+<main class="wrap">
+  <p class="eyebrow">Curriculum vitae</p>
+  <h1>CV</h1>
+  <p class="subtitle">Last updated August 2026</p>
   <div class="cv-links">
-    <a class="btn accent" href="cv/cv.pdf" target="_blank">Download PDF</a>
-    <a class="btn" href="#education">Jump to details</a>
+    <a class="btn accent" href="cv/cv.pdf" target="_blank" rel="noopener">Open PDF</a>
+    <a class="btn" href="projects.html">Project details</a>
   </div>
-
   <embed src="cv/cv.pdf" type="application/pdf" class="pdf-embed">
-
 </main>
-
-<footer>
-  © <span id="year"></span> Varun Naudiyal.
+<footer class="wrap">
+  <div class="rule">&copy; <span id="year"></span> Varun Naudiyal &middot; Plain HTML/CSS/JS, hosted on GitHub Pages.</div>
 </footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
+<script src="assets/site.js"></script>
 </body>
 </html>
